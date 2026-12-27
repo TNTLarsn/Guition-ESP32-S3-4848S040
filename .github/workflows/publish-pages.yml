@@ -41,6 +41,22 @@ jobs:
           source: ./static
           destination: ./output
 
+      - name: Wait for firmware release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 60); do
+            asset_count=$(gh api "repos/${GITHUB_REPOSITORY}/releases/latest" --jq '.assets | length')
+            if [ "$asset_count" -gt 0 ]; then
+              echo "Latest release contains $asset_count assets."
+              exit 0
+            fi
+            echo "Waiting for firmware assets (attempt $attempt/60)..."
+            sleep 10
+          done
+          echo "Timed out waiting for firmware release assets."
+          exit 1
+
       - name: Fetch firmware files
         uses: robinraju/release-downloader@v1
         with:
