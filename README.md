@@ -287,7 +287,7 @@ Gesteuert durch `sensor.jahreszeit` aus Home Assistant.
 ## 📝 Release-Prozess
 
 1. Version in [substitutions.yaml](src/common/substitutions.yaml) erhöhen
-2. Tag erstellen: `git tag v2026.12.2 && git push --tags`
+2. Tag erstellen: `git tag 2026.12.0 && git push --tags`
 3. GitHub Actions baut automatisch die Firmware
 4. Manifest-Datei wird zum Release hochgeladen
 5. Web-Installation aktualisiert sich automatisch

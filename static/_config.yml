@@ -1,4 +1,3 @@
-# CHANGEME: Set these variable to your liking
-title: ESPHome Project Template
-description: Powered by ESPHome and ESP Web Tools
+title: Guition ESP32-S3-4848S040
+description: ESPHome-Firmware und Web-Flasher für das Guition ESP32-S3-4848S040 Display
 theme: jekyll-theme-slate
