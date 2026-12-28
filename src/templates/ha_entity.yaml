@@ -26,10 +26,10 @@ script:
           std::string domain = id(ha_entity_${num}_domain).state;
           
           if (domain == "button") {
-            lv_obj_clear_flag(obj, LV_OBJ_FLAG_CHECKABLE);
+            lv_obj_set_checkable(obj, false);
             lv_obj_clear_state(obj, LV_STATE_CHECKED);
           } else {
-            lv_obj_add_flag(obj, LV_OBJ_FLAG_CHECKABLE);
+            lv_obj_set_checkable(obj, true);
           }
   
   # Retry-Script mit Timeout-Logik

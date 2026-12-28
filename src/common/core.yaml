@@ -29,8 +29,6 @@ esphome:
     - <algorithm>
     - helper/mdi_icon_map.h # MDI Icon Helper für dynamische Icon-Konvertierung aus Home Assistant
     - helper/datetime_helper.h # DateTime Helper für deutsche Datums-/Zeitformatierung
-  platformio_options:
-    board_build.flash_mode: dio    
   on_boot:
     - priority: -100
       then:
@@ -43,13 +41,13 @@ esp32:
   board: esp32-s3-devkitc-1
   variant: esp32s3
   flash_size: 16MB
+  cpu_frequency: 240MHz
   framework:
     type: esp-idf
     advanced:
       # Erhöht von 8192 auf 16384 für MDI Icon Helper mit statischem C-Array + Binärsuche (siehe helper/mdi_icon_map.h)
       loop_task_stack_size: 16384
     sdkconfig_options:
-      CONFIG_ESP32S3_DEFAULT_CPU_FREQ_240: "y"
       CONFIG_SPIRAM_FETCH_INSTRUCTIONS: y
       CONFIG_SPIRAM_RODATA: y
       CONFIG_ESP_TASK_WDT_TIMEOUT_S: "60"

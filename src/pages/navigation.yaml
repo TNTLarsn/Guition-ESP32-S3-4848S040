@@ -368,10 +368,10 @@ script:
             lv_label_set_text(icon_obj, icon.c_str());
 
             if (domain == "button") {
-              lv_obj_clear_flag(button_obj, LV_OBJ_FLAG_CHECKABLE);
+              lv_obj_set_checkable(button_obj, false);
               lv_obj_clear_state(button_obj, LV_STATE_CHECKED);
             } else {
-              lv_obj_add_flag(button_obj, LV_OBJ_FLAG_CHECKABLE);
+              lv_obj_set_checkable(button_obj, true);
               if (has_state && state) {
                 lv_obj_add_state(button_obj, LV_STATE_CHECKED);
               } else {

@@ -2,43 +2,50 @@
   ########### LOGO ############
   #############################
 
-- file: 'assets/images/ha_logo.png'
+- platform: file
+  file: 'assets/images/ha_logo.png'
   id: ha_logo
   type: rgb565
   resize: 400x82
   transparency: alpha_channel
 
-- file: 'assets/images/homeassistant.png'
+- platform: file
+  file: 'assets/images/homeassistant.png'
   id: ha_img
   type: rgb565
   resize: 400x82
   transparency: alpha_channel
 
-- file: 'assets/images/esphome.png'
+- platform: file
+  file: 'assets/images/esphome.png'
   id: esphome_img
   type: rgb565
   resize: 320x95
   transparency: alpha_channel
 
-- file: 'assets/images/see_spring.png'
+- platform: file
+  file: 'assets/images/see_spring.png'
   id: see_spring_img
   type: rgb565
   resize: ${display_width}x${display_height}
   transparency: alpha_channel
 
-- file: 'assets/images/see_summer.png'
+- platform: file
+  file: 'assets/images/see_summer.png'
   id: see_summer_img
   type: rgb565
   resize: ${display_width}x${display_height}
   transparency: alpha_channel
 
-- file: 'assets/images/see_autumn.png'
+- platform: file
+  file: 'assets/images/see_autumn.png'
   id: see_autumn_img
   type: rgb565
   resize: ${display_width}x${display_height}
   transparency: alpha_channel
 
-- file: 'assets/images/see_winter.png'
+- platform: file
+  file: 'assets/images/see_winter.png'
   id: see_winter_img
   type: rgb565
   resize: ${display_width}x${display_height}

@@ -579,9 +579,9 @@ script:
           }
 
           // Scrollen auf dieser Seite deaktivieren (nur statisches Layout)
-          lv_obj_clear_flag(id(climate_hvac_modes_container), LV_OBJ_FLAG_SCROLLABLE);
-          lv_obj_clear_flag(id(climate_main_content_container), LV_OBJ_FLAG_SCROLLABLE);
-          lv_obj_clear_flag(id(climate_fan_modes_container), LV_OBJ_FLAG_SCROLLABLE);
+          lv_obj_set_scrollable(id(climate_hvac_modes_container), false);
+          lv_obj_set_scrollable(id(climate_main_content_container), false);
+          lv_obj_set_scrollable(id(climate_fan_modes_container), false);
           
           // HVAC Action -> Arc Glow Effekt
           if (id(ha_climate_18_state_text).has_state()) {
@@ -708,18 +708,18 @@ script:
             // Plus/Minus nur bei Temperatur-Modi sichtbar
             bool temp_control_visible = (mode == "heat" || mode == "cool" || mode == "auto" || mode == "heat_cool");
             if (temp_control_visible) {
-              lv_obj_clear_flag(id(climate_btn_minus), LV_OBJ_FLAG_HIDDEN);
-              lv_obj_clear_flag(id(climate_btn_plus), LV_OBJ_FLAG_HIDDEN);
+              lv_obj_set_hidden(id(climate_btn_minus), false);
+              lv_obj_set_hidden(id(climate_btn_plus), false);
             } else {
-              lv_obj_add_flag(id(climate_btn_minus), LV_OBJ_FLAG_HIDDEN);
-              lv_obj_add_flag(id(climate_btn_plus), LV_OBJ_FLAG_HIDDEN);
+              lv_obj_set_hidden(id(climate_btn_minus), true);
+              lv_obj_set_hidden(id(climate_btn_plus), true);
             }
 
             // Fan-Mode-Buttons in allen Modi außer "off" anzeigen
             if (mode == "off") {
-              lv_obj_add_flag(id(climate_fan_modes_container), LV_OBJ_FLAG_HIDDEN);
+              lv_obj_set_hidden(id(climate_fan_modes_container), true);
             } else {
-              lv_obj_clear_flag(id(climate_fan_modes_container), LV_OBJ_FLAG_HIDDEN);
+              lv_obj_set_hidden(id(climate_fan_modes_container), false);
             }
 
             // Fan-Mode-Buttons zurücksetzen

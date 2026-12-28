@@ -153,8 +153,8 @@ script:
     then:
       - lambda: |-
           if (id(ha_connected)) {
-            lv_obj_add_flag(id(boot_homeassistant), LV_OBJ_FLAG_HIDDEN);
-            lv_obj_clear_flag(id(boot_synchronization), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(boot_homeassistant), true);
+            lv_obj_set_hidden(id(boot_synchronization), false);
             id(start_sync_animation).execute();
           }
 
@@ -194,7 +194,7 @@ script:
           if (!id(ha_connected)) {
             id(ha_connected) = true;
             lv_label_set_text(id(boot_homeassistant_label), "Home Assistant Connected!");
-            lv_obj_add_flag(id(boot_homeassistant_spinner), LV_OBJ_FLAG_HIDDEN);
+            lv_obj_set_hidden(id(boot_homeassistant_spinner), true);
             id(check_boot_status).execute();
           }
 

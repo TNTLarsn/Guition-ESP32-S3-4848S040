@@ -17,7 +17,7 @@ script:
       - lambda: |-
           auto obj = id(homeassistant_btn_${num});
           // Buttons sind nicht checkable
-          lv_obj_clear_flag(obj, LV_OBJ_FLAG_CHECKABLE);
+          lv_obj_set_checkable(obj, false);
           lv_obj_clear_state(obj, LV_STATE_CHECKED);
   
   - id: update_button_flags_${num}

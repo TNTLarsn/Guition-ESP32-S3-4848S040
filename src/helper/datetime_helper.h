@@ -44,7 +44,7 @@ inline std::string format_date_short(int day, int month, int year) {
 
 // Formatiert Datum als "15.03.2026"
 inline std::string format_date_numeric(int day, int month, int year) {
-    char buf[16];
+    char buf[36]; // Platz für drei vorzeichenbehaftete 32-Bit-Zahlen, Punkte und Nullterminator.
     snprintf(buf, sizeof(buf), "%02d.%02d.%d", day, month, year);
     return std::string(buf);
 }
